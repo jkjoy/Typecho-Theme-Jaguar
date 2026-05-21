@@ -262,6 +262,9 @@ var jaguarComment = /** @class */ (function (_super) {
     jaguarComment.prototype.init = function () {
         var _this = this;
         var _a;
+        if (typeof obvInit !== 'undefined' && obvInit.typecho) {
+            return;
+        }
         if (document.querySelector('.comment-form')) {
             (_a = document.querySelector('.comment-form')) === null || _a === void 0 ? void 0 : _a.addEventListener('submit', function (e) {
                 e.preventDefault();

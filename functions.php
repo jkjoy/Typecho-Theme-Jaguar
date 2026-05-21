@@ -40,9 +40,6 @@ function themeConfig($form)
     $form->addInput(new \Typecho\Widget\Helper\Form\Element\Text(
         'gravatar_proxy', null, null, _t('Gravatar 代理'), _t('例如 <code>cravatar.cn</code>')
     ));
-    $form->addInput(new \Typecho\Widget\Helper\Form\Element\Textarea(
-        'rss_tag', null, null, _t('RSS 标签'), _t('追加到 RSS feed <code>&lt;channel&gt;</code> 内的额外标签')
-    ));
 
     // Feature ----------------------------------------------------------
     $form->addInput(new \Typecho\Widget\Helper\Form\Element\Radio(
@@ -174,20 +171,78 @@ function jaguar_flag(string $key, bool $default = false): bool
  */
 function jaguar_get_background_image($archive, ?int $width = null, ?int $height = null): string
 {
-    $output = '';
     if ($archive && isset($archive->fields->thumb) && $archive->fields->thumb) {
-        $output = $archive->fields->thumb;
-    } elseif ($archive && !empty($archive->text)) {
-        if (preg_match('/<img.*?src=[\'"]?(.+?)[\'"]?[\s>]/i', (string) $archive->text, $match)) {
-            $output = $match[1];
+        $thumb = jaguar_normalize_image_url((string) $archive->fields->thumb);
+        if ($thumb !== '') {
+            return $thumb;
         }
     }
 
-    if (!$output) {
-        $output = jaguar_option('default_thumbnail') ?: \Helper::options()->themeUrl . '/assets/images/default.jpg';
+    if ($archive) {
+        foreach (['text', 'content'] as $property) {
+            try {
+                $image = jaguar_extract_first_image_url((string) ($archive->{$property} ?? ''));
+            } catch (\Throwable $e) {
+                $image = '';
+            }
+
+            if ($image !== '') {
+                $image = jaguar_normalize_image_url($image);
+                if ($image !== '') {
+                    return $image;
+                }
+            }
+        }
     }
 
-    return $output;
+    return jaguar_get_default_thumbnail();
+}
+
+function jaguar_extract_first_image_url(string $content): string
+{
+    if ($content === '') {
+        return '';
+    }
+
+    if (preg_match('/<img\b[^>]*\bsrc\s*=\s*(["\'])(.*?)\1/isu', $content, $match)) {
+        return trim(html_entity_decode($match[2], ENT_QUOTES, 'UTF-8'));
+    }
+
+    if (preg_match('/<img\b[^>]*\bsrc\s*=\s*([^\s>]+)/iu', $content, $match)) {
+        return trim(html_entity_decode($match[1], ENT_QUOTES, 'UTF-8'), "\"' ");
+    }
+
+    if (preg_match('/!\[[^\]]*]\(\s*<?([^)\s>]+)(?:\s+["\'][^)]*["\'])?\s*>?\)/u', $content, $match)) {
+        return trim(html_entity_decode($match[1], ENT_QUOTES, 'UTF-8'));
+    }
+
+    return '';
+}
+
+function jaguar_normalize_image_url(string $url): string
+{
+    $url = trim($url);
+    if ($url === '' || preg_match('/^(?:data|javascript|mailto):/i', $url)) {
+        return '';
+    }
+
+    if (preg_match('#^(?:https?:)?//#i', $url)) {
+        return $url;
+    }
+
+    $options = \Typecho\Widget::widget('Widget_Options');
+    if (strpos($url, '/') === 0) {
+        return rtrim((string) $options->siteUrl, '/') . $url;
+    }
+
+    return rtrim((string) $options->siteUrl, '/') . '/' . ltrim($url, './');
+}
+
+function jaguar_get_default_thumbnail(): string
+{
+    $thumbnail = jaguar_normalize_image_url((string) jaguar_option('default_thumbnail'));
+    $options = \Typecho\Widget::widget('Widget_Options');
+    return $thumbnail ?: (string) $options->themeUrl . '/assets/images/default.jpg';
 }
 
 function jaguar_has_image($archive): bool
@@ -198,7 +253,19 @@ function jaguar_has_image($archive): bool
     if (isset($archive->fields->thumb) && $archive->fields->thumb) {
         return true;
     }
-    return (bool) preg_match('/<img[^>]+src=/i', (string) $archive->text);
+
+    foreach (['text', 'content'] as $property) {
+        try {
+            $image = jaguar_extract_first_image_url((string) ($archive->{$property} ?? ''));
+            if ($image !== '' && jaguar_normalize_image_url($image) !== '') {
+                return true;
+            }
+        } catch (\Throwable $e) {
+            continue;
+        }
+    }
+
+    return false;
 }
 
 function jaguar_get_post_image_count($archive): int
@@ -620,7 +687,7 @@ function threadedComments($comments, $options)
             <div class="jComment--content" itemprop="description">
                 <?php
                 $replyMention = '';
-                if ($comments->parent) {
+                if ($comments->parent && jaguar_flag('show_parent', true)) {
                     $parent = jaguar_get_parent_comment((int) $comments->parent);
                     if ($parent) {
                         $replyMention = '<a href="#comment-' . (int) $parent['coid']

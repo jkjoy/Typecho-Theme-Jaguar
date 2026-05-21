@@ -28,7 +28,7 @@ $next = $nextRow ? jaguar_load_post((int) $nextRow['cid'], 'jaguar-next') : null
                     <span class="post-title">
                         <?php $prev->title(); ?>
                     </span>
-                    <img src="<?php echo jaguar_get_background_image($prev, 800, 400); ?>" alt="<?php $prev->title(); ?>" class="post-thumbnail" />
+                    <img src="<?php echo htmlspecialchars(jaguar_get_background_image($prev, 800, 400)); ?>" alt="<?php $prev->title(); ?>" class="post-thumbnail" />
                 </a>
             </div>
         <?php endif; ?>
@@ -39,7 +39,7 @@ $next = $nextRow ? jaguar_load_post((int) $nextRow['cid'], 'jaguar-next') : null
                     <span class="post-title">
                         <?php $next->title(); ?>
                     </span>
-                    <img src="<?php echo jaguar_get_background_image($next, 800, 400); ?>" alt="<?php $next->title(); ?>" class="post-thumbnail" />
+                    <img src="<?php echo htmlspecialchars(jaguar_get_background_image($next, 800, 400)); ?>" alt="<?php $next->title(); ?>" class="post-thumbnail" />
                 </a>
             </div>
         <?php endif; ?>

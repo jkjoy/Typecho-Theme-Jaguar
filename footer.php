@@ -23,6 +23,22 @@ if (!defined('__TYPECHO_ROOT_DIR__')) {
         </svg>
     </div>
 <?php endif; ?>
+<?php
+$isSingleView = $this->is('single') || $this->is('page');
+$obvInit = [
+    'is_single'   => $isSingleView,
+    'post_id'     => $isSingleView ? (int) ($this->cid ?? 0) : 0,
+    'restfulBase' => '',
+    'nonce'       => '',
+    'darkmode'    => jaguar_flag('darkmode'),
+    'version'     => JAGUAR_VERSION,
+    'is_archive'  => false,
+    'archive_id'  => 0,
+    'post_views'  => false,
+    'typecho'     => true,
+];
+?>
+<script>window.obvInit = <?php echo json_encode($obvInit, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE); ?>;</script>
 <script src="<?php $this->options->themeUrl('assets/js/ts.js'); ?>?ver=<?php echo JAGUAR_VERSION; ?>"></script>
 <?php if (jaguar_option('javascript')): ?>
     <script><?php echo jaguar_option('javascript'); ?></script>

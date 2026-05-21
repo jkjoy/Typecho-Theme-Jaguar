@@ -5,7 +5,7 @@ if (!defined('__TYPECHO_ROOT_DIR__')) {
 ?>
 <article class="jBlock--item" itemscope="http://schema.org/Article">
     <a href="<?php $this->permalink(); ?>" title="<?php $this->title(); ?>" class="jBlock--imageLink">
-        <img src="<?php echo jaguar_get_background_image($this, 800, 400); ?>" alt="<?php $this->title(); ?>" class="jBlock--image" itemprop="image" />
+        <img src="<?php echo htmlspecialchars(jaguar_get_background_image($this, 800, 400)); ?>" alt="<?php $this->title(); ?>" class="jBlock--image" itemprop="image" />
     </a>
     <div class="jBlock--content">
         <h2 class="jBlock--title" itemprop="headline">
@@ -22,7 +22,7 @@ if (!defined('__TYPECHO_ROOT_DIR__')) {
                 <span class="middotDivider"></span>
                 <span class="jBlock--tags" itemprop="articleSection"><?php $this->category(','); ?></span>
             <?php endif; ?>
-            <?php if (jaguar_flag('home_views') && jaguar_flag('post_views')): ?>
+            <?php if (jaguar_flag('home_views')): ?>
                 <span class="middotDivider"></span>
                 <?php echo htmlspecialchars(jaguar_get_post_views_text($this)); ?>
             <?php endif; ?>

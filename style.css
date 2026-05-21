@@ -9,3 +9,14 @@ Author URI: https://github.com/bigfa
 html {
   overflow-y: scroll;
 }
+
+.metabar--logo {
+  align-items: center;
+}
+
+.metabar--logo img {
+  display: block;
+  max-height: 40px;
+  width: auto;
+  object-fit: contain;
+}

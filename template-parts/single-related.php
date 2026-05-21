@@ -41,7 +41,7 @@ $related = jaguar_load_posts($relatedCids, 'related-' . $currentCid);
         <?php if ($related): while ($related->next()): ?>
             <div class="jRelated--item" itemscope itemtype="https://schema.org/Article">
                 <a class="jRelated--image" href="<?php $related->permalink(); ?>" aria-label="<?php $related->title(); ?>" title="<?php $related->title(); ?>">
-                    <img src="<?php echo jaguar_get_background_image($related, 800, 400); ?>" class="cover" alt="<?php $related->title(); ?>" itemprop="image" />
+                    <img src="<?php echo htmlspecialchars(jaguar_get_background_image($related, 800, 400)); ?>" class="cover" alt="<?php $related->title(); ?>" itemprop="image" />
                 </a>
                 <div class="jRelated--content">
                     <div class="jRelated--title" itemprop="headline">

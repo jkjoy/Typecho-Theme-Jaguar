@@ -15,7 +15,8 @@ if (!defined('__TYPECHO_ROOT_DIR__')) {
         'tag'      => _t('标签 %s 下的文章'),
         'author'   => _t('%s 发布的文章')
     ], '', ' ' . jaguar_option('title_sep', '-') . ' '); ?><?php $this->options->title(); ?></title>
-    <link type="image/vnd.microsoft.icon" href="<?php echo jaguar_option('favicon', $this->options->themeUrl . 'assets/images/favicon.png'); ?>" rel="shortcut icon">
+    <?php $favicon = jaguar_option('favicon', $this->options->themeUrl . '/assets/images/favicon.png'); ?>
+    <link type="image/vnd.microsoft.icon" href="<?php echo htmlspecialchars($favicon); ?>" rel="shortcut icon">
     <link rel="stylesheet" href="<?php $this->options->themeUrl('assets/css/misc.css'); ?>?ver=<?php echo JAGUAR_VERSION; ?>">
     <link rel="stylesheet" href="<?php $this->options->themeUrl('style.css'); ?>?ver=<?php echo JAGUAR_VERSION; ?>">
     <?php
@@ -51,13 +52,18 @@ if (!defined('__TYPECHO_ROOT_DIR__')) {
         echo '<meta property="og:type" content="website">' . "\n";
     }
 
+    $metaDescription = mb_substr(strip_tags((string) $ogDescription), 0, 220, 'utf-8');
+    if ($metaDescription) {
+        echo '<meta name="description" content="' . htmlspecialchars($metaDescription) . '">' . "\n";
+    }
+
     if (jaguar_option('headcode')) {
         echo jaguar_option('headcode');
     }
     if (jaguar_option('css')) {
         echo '<style>' . jaguar_option('css') . '</style>';
     }
-    $this->header();
+    $this->header('description=&social=');
     ?>
 </head>
 
@@ -80,8 +86,13 @@ if (!defined('__TYPECHO_ROOT_DIR__')) {
         <header class="metabar metabar--bordered">
             <div class="metabar--block" itemprop="publisher" itemscope itemtype="https://schema.org/Organization">
                 <h1 class="metabar--headline" itemprop="logo" itemscope itemtype="https://schema.org/ImageObject">
+                    <?php $logo = jaguar_option('logo'); ?>
                     <a href="<?php $this->options->siteUrl(); ?>" class="metabar--logo" title="<?php $this->options->title(); ?>">
-                        <?php $this->options->title(); ?>
+                        <?php if ($logo): ?>
+                            <img src="<?php echo htmlspecialchars($logo); ?>" alt="<?php echo htmlspecialchars((string) $this->options->title); ?>">
+                        <?php else: ?>
+                            <?php $this->options->title(); ?>
+                        <?php endif; ?>
                     </a>
                 </h1>
                 <form method="post" class="search-form" action="<?php $this->options->siteUrl(); ?>">

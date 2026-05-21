@@ -23,7 +23,7 @@ $random = jaguar_load_posts($randomCids, 'random-404');
                 <div class="jRelated--item" itemscope itemtype="https://schema.org/Article">
                     <a href="<?php $random->permalink(); ?>" aria-label="<?php $random->title(); ?>" class="jRelated--link" itemprop="url" title="<?php $random->title(); ?>">
                         <div class="jRelated--image">
-                            <img src="<?php echo jaguar_get_background_image($random, 800, 400); ?>" class="cover" alt="<?php $random->title(); ?>" itemprop="image" />
+                            <img src="<?php echo htmlspecialchars(jaguar_get_background_image($random, 800, 400)); ?>" class="cover" alt="<?php $random->title(); ?>" itemprop="image" />
                         </div>
                         <div class="jRelated--content">
                             <div class="jRelated--title" itemprop="headline">
