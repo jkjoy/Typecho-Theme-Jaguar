@@ -6,3 +6,6 @@ Version: 3.1.1
 Author: bigfa
 Author URI: https://github.com/bigfa
 */
+html {
+  overflow-y: scroll;
+}

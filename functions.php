@@ -23,7 +23,7 @@ function themeConfig($form)
         'description', null, null, _t('站点描述'), _t('用于首页 meta description')
     ));
     $form->addInput(new \Typecho\Widget\Helper\Form\Element\Textarea(
-        'headcode', null, null, _t('Head 注入'), _t('可以注入站点验证标签等内容到 <head>')
+        'headcode', null, null, _t('Head 注入'), _t('可以注入站点验证标签等内容到 <code>&lt;head&gt;</code>')
     ));
     $form->addInput(new \Typecho\Widget\Helper\Form\Element\Text(
         'logo', null, null, _t('Logo'), _t('Logo 图片地址')
@@ -41,7 +41,7 @@ function themeConfig($form)
         'gravatar_proxy', null, null, _t('Gravatar 代理'), _t('例如 <code>cravatar.cn</code>')
     ));
     $form->addInput(new \Typecho\Widget\Helper\Form\Element\Textarea(
-        'rss_tag', null, null, _t('RSS 标签'), _t('追加到 RSS feed <channel> 内的额外标签')
+        'rss_tag', null, null, _t('RSS 标签'), _t('追加到 RSS feed <code>&lt;channel&gt;</code> 内的额外标签')
     ));
 
     // Feature ----------------------------------------------------------
@@ -117,10 +117,10 @@ function themeConfig($form)
 
     // Custom -----------------------------------------------------------
     $form->addInput(new \Typecho\Widget\Helper\Form\Element\Textarea(
-        'css', null, null, _t('自定义 CSS'), _t('内嵌到 <style> 中')
+        'css', null, null, _t('自定义 CSS'), _t('内嵌到 <code>&lt;style&gt;</code> 中')
     ));
     $form->addInput(new \Typecho\Widget\Helper\Form\Element\Textarea(
-        'javascript', null, null, _t('自定义 JS'), _t('内嵌到 <script> 中')
+        'javascript', null, null, _t('自定义 JS'), _t('内嵌到 <code>&lt;script&gt;</code> 中')
     ));
     $form->addInput(new \Typecho\Widget\Helper\Form\Element\Textarea(
         'copyright', null, null, _t('页脚版权'), _t('自定义页脚内容，留空则显示默认')

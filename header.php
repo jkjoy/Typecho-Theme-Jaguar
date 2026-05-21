@@ -17,6 +17,7 @@ if (!defined('__TYPECHO_ROOT_DIR__')) {
     ], '', ' ' . jaguar_option('title_sep', '-') . ' '); ?><?php $this->options->title(); ?></title>
     <link type="image/vnd.microsoft.icon" href="<?php echo jaguar_option('favicon', $this->options->themeUrl . 'assets/images/favicon.png'); ?>" rel="shortcut icon">
     <link rel="stylesheet" href="<?php $this->options->themeUrl('assets/css/misc.css'); ?>?ver=<?php echo JAGUAR_VERSION; ?>">
+    <link rel="stylesheet" href="<?php $this->options->themeUrl('style.css'); ?>?ver=<?php echo JAGUAR_VERSION; ?>">
     <?php
     $currentUrl = \Typecho\Common::url($this->request->getRequestUri(), $this->options->siteUrl);
     if ($this->is('single') || $this->is('page')) {
